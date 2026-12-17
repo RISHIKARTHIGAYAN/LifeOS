@@ -82,8 +82,22 @@ async def test_filesystem_storage_production_and_security(phase3_dirs: tuple[Pat
     storage = get_storage_client(prod_settings)
     assert isinstance(storage, LocalFilesystemStorageClient)
 
-    # Path traversal rejected
-    for bad_key in ("../escape.pdf", "/abs/path.pdf", "a/../../b.pdf", "..\\win.pdf"):
+    # Path traversal rejected (cross-platform: POSIX, Windows, UNC, encoded)
+    malicious_keys = (
+        "../escape.pdf",
+        "/abs/path.pdf",
+        "a/../../b.pdf",
+        "..\\win.pdf",
+        "C:\\Users\\victim\\secret.pdf",
+        "C:relative.pdf",
+        "\\\\server\\share\\file.pdf",
+        "a/..\\../b.pdf",
+        "a/../../../b.pdf",
+        "%2e%2e/escape.pdf",
+        "a/%2e%2e/b.pdf",
+        "a%5c..%5cwin.pdf",
+    )
+    for bad_key in malicious_keys:
         with pytest.raises(AppError) as trav_exc:
             await storage.upload_bytes(bad_key, SAMPLE_PDF, "application/pdf")
         assert trav_exc.value.code == "INVALID_STORAGE_KEY"

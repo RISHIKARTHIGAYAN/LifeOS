@@ -45,18 +45,38 @@ class LocalFilesystemStorageClient:
         self._api_prefix = settings.api_v1_prefix
 
     def _safe_path(self, storage_key: str) -> Path:
+        if not storage_key or "\x00" in storage_key:
+            raise AppError(
+                code="INVALID_STORAGE_KEY",
+                message="Invalid storage path",
+                status_code=status.HTTP_400_BAD_REQUEST,
+            )
+
+        lowered = storage_key.lower()
         if (
-            not storage_key
-            or storage_key.startswith(("/", "\\"))
-            or ".." in Path(storage_key).parts
+            "\\" in storage_key
+            or storage_key.startswith("/")
+            or "%2e%2e" in lowered
+            or "%2f" in lowered
+            or "%5c" in lowered
+            or (len(storage_key) >= 2 and storage_key[1] == ":" and storage_key[0].isalpha())
         ):
             raise AppError(
                 code="INVALID_STORAGE_KEY",
                 message="Invalid storage path",
                 status_code=status.HTTP_400_BAD_REQUEST,
             )
-        candidate = (self._root / storage_key).resolve()
-        if not candidate.is_relative_to(self._root):
+
+        parts = storage_key.split("/")
+        if any(part in {"", ".", ".."} for part in parts):
+            raise AppError(
+                code="INVALID_STORAGE_KEY",
+                message="Invalid storage path",
+                status_code=status.HTTP_400_BAD_REQUEST,
+            )
+
+        candidate = (self._root.joinpath(*parts)).resolve()
+        if candidate == self._root or not candidate.is_relative_to(self._root):
             raise AppError(
                 code="INVALID_STORAGE_KEY",
                 message="Invalid storage path",
