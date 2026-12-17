@@ -26,6 +26,27 @@ Personal administrative data—utility bills, receipts, warranties, tax/educatio
 
 ---
 
+## Screenshots
+
+### Dashboard
+
+![LifeOS Dashboard](docs/screenshots/dashboard.png)
+*Unified overview of items needing attention, due today, upcoming payments, reminders, and quick actions.*
+
+### Bills & Subscriptions and Calendar
+
+| Bills & Subscriptions | Calendar |
+| :---: | :---: |
+| ![LifeOS Bills & Subscriptions](docs/screenshots/bills-subscriptions.png) | ![LifeOS Calendar](docs/screenshots/calendar.png) |
+| *Track upcoming, due-soon, and overdue bills with status and frequency filters.* | *Unified Month, Week, Day, and Agenda view across events, bills, tasks, reminders, and document expiries.* |
+
+### Document Vault
+
+![LifeOS Document Vault](docs/screenshots/document-vault.png)
+*Private encrypted document storage with drag-and-drop upload and optional AI extraction review.*
+
+---
+
 ## Screens & Modules Overview
 
 | Module | Route | Purpose |
