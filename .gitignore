@@ -1,0 +1,75 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+backend/.env
+backend/.local_storage/
+backend/.local_exports/
+frontend/.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Playwright / Test artifacts
+test-results/
+playwright-report/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local runtime & backups (Phase 9.2)
+runtime/
+backups/
+.next-prod/
+
+# Local-only logs, TypeScript build info, and scratch artifacts
+frontend/debug.log
+frontend/tsconfig.tsbuildinfo
+backend/fix_conftest.py
+
+# Root diagnostic, scratch scripts, and temporary outputs
+/check_*.py
+/test_*.py
+/list_pkgs.py
+/rotate.py
+/run_test.py
+/truncate.py
+/verify_schema.py
+/verify_venv.py
+/FIX_COMMANDS.bat
+/giterrors.txt
+/gitstatus.txt
+/temp.txt
+/test.txt
+/test_output.txt
+/AUDIT_REPORT.txt
+/DIAGNOSIS_REPORT.md
+/PHASE8_INTEGRATION_AUDIT_REPORT.md
+/plan_analysis.md
+/README_NEXTJS_FIX.md
+/pyproject.toml
+/__tests__/
+*.bak

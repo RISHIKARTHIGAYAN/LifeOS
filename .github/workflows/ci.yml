@@ -1,0 +1,82 @@
+name: LifeOS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend (Lint & Test)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: lifeos
+          POSTGRES_PASSWORD: lifeos_dev_password_change_me
+          POSTGRES_DB: lifeos_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: pip install -e ".[dev]"
+
+      - name: Run Ruff lint
+        working-directory: backend
+        run: ruff check app tests alembic
+
+      - name: Run Pytest suite
+        working-directory: backend
+        env:
+          TEST_DATABASE_URL: postgresql+asyncpg://lifeos:lifeos_dev_password_change_me@localhost:5432/lifeos_test
+        run: pytest -v
+
+  frontend:
+    name: Frontend (Lint, Typecheck, Test & Build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci || npm install
+
+      - name: Run ESLint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Run TypeScript typecheck
+        working-directory: frontend
+        run: npm run typecheck
+
+      - name: Run Vitest unit/component tests
+        working-directory: frontend
+        run: npm test
+
+      - name: Build Next.js production bundle
+        working-directory: frontend
+        run: npm run build
