@@ -174,4 +174,4 @@ Issues and pull requests are welcome for bug fixes, documentation improvements, 
 
 ## License
 
-Licensed under the [MIT License](LICENSE) — Copyright (c) 2026 Rishi Karthigayan.
+Licensed under the [MIT License](LICENSE) — Copyright (c) 2026 Rishi Karthigayan S.
